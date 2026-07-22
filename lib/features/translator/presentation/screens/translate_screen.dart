@@ -361,7 +361,45 @@ class TranslateScreen extends ConsumerWidget {
                   // View More Phrases Text Link
                   Center(
                     child: TextButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('Complete Medical Phrasebook', style: TextStyle(fontWeight: FontWeight.bold)),
+                            content: SizedBox(
+                              width: double.maxFinite,
+                              child: ListView(
+                                shrinkWrap: true,
+                                children: const [
+                                  ListTile(
+                                    leading: Icon(Icons.local_pharmacy, color: AppColors.primary),
+                                    title: Text('Pharmacy & Medication'),
+                                    subtitle: Text('I need medication for fever/pain / Where is the nearest 24h pharmacy?'),
+                                  ),
+                                  ListTile(
+                                    leading: Icon(Icons.local_hospital, color: AppColors.error),
+                                    title: Text('Emergency Admission'),
+                                    subtitle: Text('Please call an ambulance / I am having severe chest pain / I need a doctor immediately.'),
+                                  ),
+                                  ListTile(
+                                    leading: Icon(Icons.restaurant, color: AppColors.secondary),
+                                    title: Text('Allergies & Dietary'),
+                                    subtitle: Text('I am severely allergic to penicillin/nuts / Does this contain dairy?'),
+                                  ),
+                                  ListTile(
+                                    leading: Icon(Icons.shield, color: AppColors.primaryContainer),
+                                    title: Text('Insurance & Billing'),
+                                    subtitle: Text('Do you accept international travel insurance? / Can I get an itemized medical receipt?'),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            actions: [
+                              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+                            ],
+                          ),
+                        );
+                      },
                       icon: const Text('View More Phrases'),
                       label: const Icon(Icons.arrow_forward, size: 16),
                       style: TextButton.styleFrom(

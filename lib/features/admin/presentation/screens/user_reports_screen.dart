@@ -105,7 +105,7 @@ class _UserReportsScreenState extends State<UserReportsScreen> {
                           if (context.canPop()) {
                             context.pop();
                           } else {
-                            context.go('/home');
+                            context.go('/admin-verification');
                           }
                         },
                         child: const Icon(

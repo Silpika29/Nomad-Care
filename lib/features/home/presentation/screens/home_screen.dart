@@ -39,6 +39,7 @@ class HomeScreen extends ConsumerWidget {
                 children: [
                   // Logo + location icon
                   GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () {
                       ref.read(homeTabProvider.notifier).setTab(HomeTab.home);
                     },
@@ -62,6 +63,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   // User Profile Avatar (switches to profile tab)
                   GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () {
                       ref.read(homeTabProvider.notifier).setTab(HomeTab.profile);
                     },
@@ -163,6 +165,7 @@ class HomeScreen extends ConsumerWidget {
 
           // Symptoms Search Bar
           GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => context.push('/symptom-search'),
             child: Container(
               decoration: BoxDecoration(
@@ -411,47 +414,78 @@ class HomeScreen extends ConsumerWidget {
             separatorBuilder: (context, index) => const SizedBox(height: 16.0),
             itemBuilder: (context, index) {
               final c = clinics[index];
-              return Container(
-                padding: const EdgeInsets.all(16.0),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12.0),
-                  border: Border.all(color: AppColors.outlineVariant),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryContainer.withAlpha(25),
-                        borderRadius: BorderRadius.circular(8.0),
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  context.push(
+                    Uri(
+                      path: '/doctor-profile',
+                      queryParameters: {
+                        'name': c['name']!,
+                        'specialty': c['type']!,
+                        'imageUrl': 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400',
+                        'fee': '75',
+                        'rating': c['rating']!.split(' ')[0],
+                        'languages': 'EN,PT',
+                        'experience': 'Facility details',
+                      },
+                    ).toString(),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16.0),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12.0),
+                    border: Border.all(color: AppColors.outlineVariant),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryContainer.withAlpha(25),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: const Icon(Icons.medical_services, color: AppColors.primaryContainer, size: 28),
                       ),
-                      child: const Icon(Icons.medical_services, color: AppColors.primaryContainer, size: 28),
-                    ),
-                    const SizedBox(width: 16.0),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(c['name']!, style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.bold)),
-                          Text(c['type']!, style: AppTextStyles.bodySm.copyWith(color: AppColors.onSurfaceVariant)),
-                          const SizedBox(height: 4.0),
-                          Row(
-                            children: [
-                              const Icon(Icons.star, size: 14, color: Colors.amber),
-                              const SizedBox(width: 2.0),
-                              Text(c['rating']!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                              const SizedBox(width: 12.0),
-                              const Icon(Icons.location_on_outlined, size: 14, color: AppColors.onSurfaceVariant),
-                              const SizedBox(width: 2.0),
-                              Text(c['dist']!, style: const TextStyle(fontSize: 12)),
-                            ],
-                          ),
-                        ],
+                      const SizedBox(width: 16.0),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(c['name']!, style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.bold)),
+                            Text(c['type']!, style: AppTextStyles.bodySm.copyWith(color: AppColors.onSurfaceVariant)),
+                            const SizedBox(height: 4.0),
+                            Wrap(
+                              spacing: 8.0,
+                              runSpacing: 4.0,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.star, size: 14, color: Colors.amber),
+                                    const SizedBox(width: 2.0),
+                                    Text(c['rating']!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.location_on_outlined, size: 14, color: AppColors.onSurfaceVariant),
+                                    const SizedBox(width: 2.0),
+                                    Text(c['dist']!, style: const TextStyle(fontSize: 12)),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
@@ -546,15 +580,27 @@ class HomeScreen extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: 16.0),
-                        Row(
+                        Wrap(
+                          spacing: 12.0,
+                          runSpacing: 4.0,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            const Icon(Icons.calendar_today, size: 16, color: AppColors.primary),
-                            const SizedBox(width: 8.0),
-                            Text(b.date, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            const SizedBox(width: 16.0),
-                            const Icon(Icons.access_time, size: 16, color: AppColors.primary),
-                            const SizedBox(width: 8.0),
-                            Text(b.time, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.calendar_today, size: 16, color: AppColors.primary),
+                                const SizedBox(width: 6.0),
+                                Text(b.date, style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ],
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.access_time, size: 16, color: AppColors.primary),
+                                const SizedBox(width: 6.0),
+                                Text(b.time, style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ],
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12.0),
@@ -562,13 +608,21 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             const Icon(Icons.location_on_outlined, size: 16, color: AppColors.onSurfaceVariant),
                             const SizedBox(width: 8.0),
-                            Text(b.clinicName, style: const TextStyle(color: AppColors.onSurfaceVariant)),
+                            Flexible(
+                              child: Text(
+                                b.clinicName,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: AppColors.onSurfaceVariant),
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 16.0),
                         // Cancel booking action button
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
+                        Wrap(
+                          alignment: WrapAlignment.end,
+                          spacing: 8.0,
+                          runSpacing: 8.0,
                           children: [
                             ElevatedButton(
                               onPressed: () {
@@ -591,7 +645,6 @@ class HomeScreen extends ConsumerWidget {
                               ),
                               child: const Text('Rate Visit'),
                             ),
-                            const SizedBox(width: 8.0),
                             OutlinedButton(
                               onPressed: () {
                                 // Remove appointment from state
@@ -688,7 +741,11 @@ class HomeScreen extends ConsumerWidget {
               ),
               child: Column(
                 children: [
-                  _buildProfileItem(Icons.person_outline, 'Personal Details'),
+                  _buildProfileItem(
+                    Icons.person_outline,
+                    'Personal Details',
+                    onTap: () => _showPersonalDetailsModal(context),
+                  ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
                   _buildProfileItem(
                     Icons.translate,
@@ -696,31 +753,71 @@ class HomeScreen extends ConsumerWidget {
                     onTap: () => context.push('/translate'),
                   ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
-                  _buildProfileItem(Icons.history_edu, 'Medical History & Files'),
-                  const Divider(color: AppColors.outlineVariant, height: 1),
-                  _buildProfileItem(Icons.payment, 'Saved Payment Cards'),
+                  _buildProfileItem(
+                    Icons.history_edu,
+                    'Medical History & Files',
+                    onTap: () => _showMedicalHistoryModal(context),
+                  ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
                   _buildProfileItem(
-                    Icons.admin_panel_settings,
-                    'Admin Portal (Verification)',
+                    Icons.payment,
+                    'Saved Payment Cards',
+                    onTap: () => _showPaymentCardsModal(context),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24.0),
+            // Administrative Console Section Header
+            Padding(
+              padding: const EdgeInsets.only(left: 4.0, bottom: 8.0),
+              child: Text(
+                'ADMINISTRATIVE CONSOLE',
+                style: AppTextStyles.labelCaps.copyWith(
+                  color: AppColors.primary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(20.0),
+                border: Border.all(
+                  color: AppColors.primary.withAlpha(51),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withAlpha(13),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  _buildProfileItem(
+                    Icons.verified_user_outlined,
+                    'Verification Queue',
                     onTap: () => context.push('/admin-verification'),
                   ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
                   _buildProfileItem(
-                    Icons.payments_outlined,
-                    'Admin Portal (Pricing Audit)',
+                    Icons.receipt_long_outlined,
+                    'Pricing & Billing Audit',
                     onTap: () => context.push('/pricing-audit'),
                   ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
                   _buildProfileItem(
-                    Icons.security,
-                    'Admin Portal (Fraud Detection)',
+                    Icons.security_outlined,
+                    'Fraud Detection Engine',
                     onTap: () => context.push('/fraud-detection'),
                   ),
                   const Divider(color: AppColors.outlineVariant, height: 1),
                   _buildProfileItem(
-                    Icons.report_problem_outlined,
-                    'Admin Portal (User Reports)',
+                    Icons.flag_outlined,
+                    'User Reports & Escalations',
                     onTap: () => context.push('/user-reports'),
                   ),
                 ],
@@ -761,6 +858,83 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
+  void _showPersonalDetailsModal(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Personal Details', style: TextStyle(fontWeight: FontWeight.bold)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text('Full Name: Alex Mercer'),
+            SizedBox(height: 8),
+            Text('Email: alex.mercer@traveler.com'),
+            SizedBox(height: 8),
+            Text('Passport Country: United States'),
+            SizedBox(height: 8),
+            Text('Emergency Contact: +1 (555) 019-2834'),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+        ],
+      ),
+    );
+  }
+
+  void _showMedicalHistoryModal(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Medical History & Files', style: TextStyle(fontWeight: FontWeight.bold)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text('• Blood Type: O+'),
+            SizedBox(height: 8),
+            Text('• Allergies: Penicillin, Peanuts'),
+            SizedBox(height: 8),
+            Text('• Chronic Conditions: None'),
+            SizedBox(height: 8),
+            Text('• Last Vaccination: Yellow Fever (2024)'),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+        ],
+      ),
+    );
+  }
+
+  void _showPaymentCardsModal(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Saved Payment Cards', style: TextStyle(fontWeight: FontWeight.bold)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.credit_card, color: AppColors.primary),
+              title: const Text('Visa •••• 4242'),
+              subtitle: const Text('Expires 12/28 • Default'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.credit_card, color: AppColors.secondary),
+              title: const Text('Mastercard •••• 8819'),
+              subtitle: const Text('Expires 09/27'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+        ],
+      ),
+    );
+  }
+
   Widget _buildProfileItem(IconData icon, String title, {VoidCallback? onTap}) {
     return ListTile(
       leading: Icon(icon, color: AppColors.onSurfaceVariant),
@@ -779,6 +953,7 @@ class HomeScreen extends ConsumerWidget {
     bool isActive,
   ) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         ref.read(homeTabProvider.notifier).setTab(tab);
       },

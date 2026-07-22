@@ -30,17 +30,16 @@ class EmergencyScreen extends StatelessWidget {
                     },
                     child: const Icon(
                       Icons.arrow_back,
-                      color: AppColors.onSurface,
+                      color: AppColors.primary,
                       size: 24,
                     ),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Emergency',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: AppTextStyles.headlineMd.copyWith(
                         color: AppColors.error,
-                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

@@ -96,7 +96,7 @@ class _FraudDetectionScreenState extends State<FraudDetectionScreen> {
                           if (context.canPop()) {
                             context.pop();
                           } else {
-                            context.go('/home');
+                            context.go('/admin-verification');
                           }
                         },
                         child: const Icon(

@@ -48,7 +48,7 @@ class _PricingAuditScreenState extends State<PricingAuditScreen> {
                           if (context.canPop()) {
                             context.pop();
                           } else {
-                            context.go('/home');
+                            context.go('/admin-verification');
                           }
                         },
                         child: const Icon(
@@ -59,7 +59,7 @@ class _PricingAuditScreenState extends State<PricingAuditScreen> {
                       ),
                       const SizedBox(width: 16.0),
                       Text(
-                        'Language Verification', // matches title in mockup image
+                        'Pricing Audit',
                         style: AppTextStyles.headlineMd.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,

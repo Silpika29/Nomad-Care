@@ -162,29 +162,28 @@ class DoctorProfileScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16.0), // stack-md: 16px
                     // Languages & Star Rating
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 6.0,
+                      runSpacing: 6.0,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         ...languages.map((lang) {
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 6.0),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceVariant,
-                                borderRadius: BorderRadius.circular(999.0),
-                              ),
-                              child: Text(
-                                lang,
-                                style: AppTextStyles.labelCaps.copyWith(
-                                  color: AppColors.onSurfaceVariant,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceVariant,
+                              borderRadius: BorderRadius.circular(999.0),
+                            ),
+                            child: Text(
+                              lang,
+                              style: AppTextStyles.labelCaps.copyWith(
+                                color: AppColors.onSurfaceVariant,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           );
                         }),
-                        const SizedBox(width: 8.0),
                         // Rating Chip
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
@@ -395,7 +394,38 @@ class DoctorProfileScreen extends ConsumerWidget {
                         ),
                       ),
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text('July & August Availability', style: TextStyle(fontWeight: FontWeight.bold)),
+                              content: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Text('Select an extended date for your appointment:', style: TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant)),
+                                  const SizedBox(height: 16),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      for (final day in ['Mon, Jul 20', 'Tue, Jul 21', 'Wed, Jul 22', 'Thu, Jul 23', 'Fri, Jul 24', 'Mon, Jul 27', 'Tue, Jul 28', 'Wed, Jul 29'])
+                                        ActionChip(
+                                          label: Text(day),
+                                          onPressed: () {
+                                            Navigator.pop(ctx);
+                                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Selected date: $day')));
+                                          },
+                                        ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              actions: [
+                                TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+                              ],
+                            ),
+                          );
+                        },
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

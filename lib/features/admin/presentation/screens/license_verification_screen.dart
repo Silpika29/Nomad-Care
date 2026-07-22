@@ -56,7 +56,7 @@ class _LicenseVerificationScreenState extends ConsumerState<LicenseVerificationS
                       ),
                       const SizedBox(width: 16.0),
                       Text(
-                        'Language Verification', // matches header in mockup image
+                        'License Verification',
                         style: AppTextStyles.headlineMd.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,

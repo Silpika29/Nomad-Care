@@ -76,7 +76,7 @@ class BookAppointmentScreen extends ConsumerWidget {
                   Text(
                     'Book Appointment',
                     style: AppTextStyles.headlineMd.copyWith(
-                      color: AppColors.onSurface,
+                      color: AppColors.primary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -155,7 +155,8 @@ class BookAppointmentScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4.0),
-                                Row(
+                                Wrap(
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     const Icon(Icons.star, color: AppColors.secondary, size: 16),
                                     const SizedBox(width: 4.0),

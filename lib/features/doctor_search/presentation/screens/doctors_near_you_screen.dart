@@ -89,12 +89,15 @@ class DoctorsNearYouScreen extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          name,
-                          style: AppTextStyles.headlineMd.copyWith(
-                            fontSize: 18,
-                            color: AppColors.onSurface,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: AppTextStyles.headlineMd.copyWith(
+                              fontSize: 18,
+                              color: AppColors.onSurface,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 8.0),
@@ -122,7 +125,8 @@ class DoctorsNearYouScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 4.0),
                     // Rating & Reviews Count
-                    Row(
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         const Icon(
                           Icons.star,
@@ -190,28 +194,31 @@ class DoctorsNearYouScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Consultation Fee
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'CONSULTATION',
-                    style: AppTextStyles.labelCaps.copyWith(
-                      color: AppColors.outline,
-                      fontSize: 10,
-                      letterSpacing: 0.05 * 10,
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'CONSULTATION',
+                      style: AppTextStyles.labelCaps.copyWith(
+                        color: AppColors.outline,
+                        fontSize: 10,
+                        letterSpacing: 0.05 * 10,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2.0),
-                  Text(
-                    '€$fee',
-                    style: AppTextStyles.headlineMd.copyWith(
-                      fontSize: 20,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold,
+                    const SizedBox(height: 2.0),
+                    Text(
+                      '€$fee',
+                      style: AppTextStyles.headlineMd.copyWith(
+                        fontSize: 20,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8.0),
               // Book Appointment Button
               ElevatedButton(
                 onPressed: () {

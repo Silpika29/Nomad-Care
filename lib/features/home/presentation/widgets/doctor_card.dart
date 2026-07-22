@@ -145,23 +145,22 @@ class DoctorCard extends StatelessWidget {
             const SizedBox(height: 12.0),
 
             // Languages Section
-            Row(
+            Wrap(
+              spacing: 8.0,
+              runSpacing: 6.0,
               children: languages.map((lang) {
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceVariant,
-                      borderRadius: BorderRadius.circular(6.0),
-                    ),
-                    child: Text(
-                      lang,
-                      style: AppTextStyles.labelCaps.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceVariant,
+                    borderRadius: BorderRadius.circular(6.0),
+                  ),
+                  child: Text(
+                    lang,
+                    style: AppTextStyles.labelCaps.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 );
@@ -182,57 +181,65 @@ class DoctorCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 // Fee
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'CONSUlTATION',
-                      style: AppTextStyles.labelCaps.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: 10,
-                      ),
-                    ),
-                    const SizedBox(height: 2.0),
-                    Text(
-                      '€$fee',
-                      style: AppTextStyles.bodyMd.copyWith(
-                        color: AppColors.primaryContainer,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                // Distance
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      'DISTANCE',
-                      style: AppTextStyles.labelCaps.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: 10,
-                      ),
-                    ),
-                    const SizedBox(height: 2.0),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.location_on_outlined,
-                          size: 14,
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'CONSULTATION',
+                        style: AppTextStyles.labelCaps.copyWith(
                           color: AppColors.onSurfaceVariant,
+                          fontSize: 10,
                         ),
-                        const SizedBox(width: 2.0),
-                        Text(
-                          '$distance km',
-                          style: AppTextStyles.bodySm.copyWith(
-                            color: AppColors.onSurface,
-                            fontWeight: FontWeight.w400,
+                      ),
+                      const SizedBox(height: 2.0),
+                      Text(
+                        '€$fee',
+                        style: AppTextStyles.bodyMd.copyWith(
+                          color: AppColors.primaryContainer,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8.0),
+                // Distance
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        'DISTANCE',
+                        style: AppTextStyles.labelCaps.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          fontSize: 10,
+                        ),
+                      ),
+                      const SizedBox(height: 2.0),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 14,
+                            color: AppColors.onSurfaceVariant,
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          const SizedBox(width: 2.0),
+                          Flexible(
+                            child: Text(
+                              '$distance km',
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.bodySm.copyWith(
+                                color: AppColors.onSurface,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
